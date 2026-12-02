@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Интерактивные генпланы посёлков — Максим</title>
 <meta name="description" content="Превращаю генплан коттеджного посёлка из PDF в интерактивную карту для сайта: статусы участков, фильтры, заявки в Telegram. От 20 000 ₽.">
@@ -28,21 +29,9 @@
   --font-display: Inter, system-ui, sans-serif;
   --font-body: Inter, system-ui, sans-serif;
   --target: 24px;
-  color-scheme: light;
+  color-scheme: only light;
 }
 @media (pointer: coarse) { :root { --target: 44px; } }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1613; --surface: #141e1a; --surface-2: #1a2621; --ink: #e5ece8; --ink-2: #a9b8b0; --ink-3: #82938a;
-    --rule: #26332d; --pine: #8fd1ae; --pine-ink: #0c1a13; --pine-soft: #1d3329; --sand: #3b3627; --free: #2f6f4d;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1613; --surface: #141e1a; --surface-2: #1a2621; --ink: #e5ece8; --ink-2: #a9b8b0; --ink-3: #82938a;
-  --rule: #26332d; --pine: #8fd1ae; --pine-ink: #0c1a13; --pine-soft: #1d3329; --sand: #3b3627; --free: #2f6f4d;
-  color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5rem; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #667b63 var(--surface-2); }
