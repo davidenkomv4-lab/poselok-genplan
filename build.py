@@ -20,5 +20,6 @@ head = ('<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>body{margin:0}[hidden]{display:none!important}</style>\n')
 standalone = head + html.replace("<div class=\"app\">", "</head>\n<body>\n<div class=\"app\">", 1) + "\n</body>\n</html>\n"
+standalone = standalone.replace("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "vendor-leaflet.js")
 (root / "index.html").write_text(standalone, encoding="utf-8")
 print("index.html:", len(standalone.encode("utf-8")) // 1024, "KB")

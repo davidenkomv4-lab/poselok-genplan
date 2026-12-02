@@ -7,27 +7,26 @@
 <meta name="description" content="Превращаю генплан коттеджного посёлка из PDF в интерактивную карту для сайта: статусы участков, фильтры, заявки в Telegram. От 20 000 ₽.">
 <meta property="og:title" content="Интерактивный генплан для вашего посёлка">
 <meta property="og:description" content="Покупатель сам находит свободный участок и оставляет заявку. От 20 000 ₽, 5–7 рабочих дней.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Tenor+Sans&display=swap">
 <style>
+@font-face { font-family: Inter; src: url("assets/inter-variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 /* Layout: one column landing — hero with the live demo framed beside it, then why / what's included / process / prices / FAQ / contact */
 :root {
-  --bg: #f3f5f0;
-  --surface: #ffffff;
-  --surface-2: #e9eee6;
+  --button-fill: #52694f; --button-hover: #465e44; --button-text: #fffaf0;
+  --bg: #F7F5EE;
+  --surface: #fffaf0;
+  --surface-2: #f0e7d5;
   --ink: #13261f;
   --ink-2: #44574e;
   --ink-3: #6b7c74;
-  --rule: #d5dcd3;
+  --rule: #cdc4ae;
   --pine: #173f31;
   --pine-ink: #f3f6f1;
   --pine-soft: #dce8df;
   --sand: #e6d6ad;
   --free: #a7cfa1;
   --reserved: #d9a441;
-  --font-display: "Tenor Sans", "Onest", Georgia, serif;
-  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
   --target: 24px;
   color-scheme: light;
 }
@@ -46,7 +45,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 4.5rem; }
+html { scroll-padding-top: 5rem; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #667b63 var(--surface-2); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 1rem; line-height: 1.55; overflow-wrap: break-word;
@@ -56,34 +56,66 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
 :where(button, a.btn) { min-block-size: var(--target); }
 .wrap { max-inline-size: 72rem; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 750; line-height: 1.1; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 .muted { color: var(--ink-2); }
-.kicker { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.kicker { font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 svg.i { inline-size: 1.15em; block-size: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem; text-decoration: none;
-  border-radius: 999px; padding: .75rem 1.3rem; font-weight: 600; font-size: .95rem; border: 1px solid transparent;
-  background: var(--pine); color: var(--pine-ink); transition: background-color .15s, border-color .15s;
+  border-radius: 6px; padding: .75rem 1.15rem; min-block-size: 44px; font-weight: 600; font-size: .95rem; border: 1px solid transparent;
+  background: var(--button-fill); color: var(--button-text); transition: background-color .15s, border-color .15s;
 }
-.btn:hover { background: color-mix(in oklab, var(--pine), var(--ink) 18%); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn:hover { background: var(--button-hover); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: #a4ac98; }
 .btn.ghost:hover { border-color: var(--ink-3); background: var(--surface); }
 
 /* top bar */
-.top { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.top { position: sticky; top: 0; z-index: 10; background: #222b23; color: #fbf3e1; border-bottom: 1px solid #536959; }
 .top .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .7rem; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; margin-inline-end: auto; }
-.brand svg { inline-size: 2rem; block-size: 2rem; color: var(--pine); }
-.brand b { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; }
-.top nav { display: flex; gap: 1.2rem; font-size: .9rem; }
-.top nav a { text-decoration: none; color: var(--ink-2); }
-.top nav a:hover { color: var(--ink); }
+.brand svg { inline-size: 2rem; block-size: 2rem; color: #d3b88a; }
+.brand b { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.top nav { display: flex; gap: .55rem; font-size: .9rem; }
+.nav-links a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  padding-inline: .5rem; font-size: .82rem; text-decoration: none; white-space: nowrap;
+}
+.nav-links a::before {
+  content: ""; position: absolute; pointer-events: none; inset-block-end: 11px;
+  inset-inline: .5rem; border-block-end: 1px solid currentColor;
+  transition: inset-inline .1s linear .2s;
+}
+.nav-frame {
+  position: absolute; pointer-events: none; inset: 9px 0 11px; color: inherit;
+}
+.nav-frame::before {
+  content: ""; position: absolute; inset: 0;
+  border-inline: 1px solid currentColor;
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform .1s linear .1s;
+}
+.nav-frame::after, .nav-frame > span {
+  content: ""; position: absolute; inset-block-start: 0; width: 50%; height: 1px;
+  background: currentColor; transform: scaleX(0); transition: transform .1s linear;
+}
+.nav-frame::after { left: 0; transform-origin: left; }
+.nav-frame > span { right: 0; transform-origin: right; }
+.nav-links a:is(:hover, :focus-visible)::before { inset-inline: 0; transition-delay: 0s; }
+.nav-links a:is(:hover, :focus-visible) .nav-frame::before { transform: scaleY(1); transition-delay: .1s; }
+.nav-links a:is(:hover, :focus-visible) .nav-frame::after,
+.nav-links a:is(:hover, :focus-visible) .nav-frame > span { transform: scaleX(1); transition-delay: .2s; }
+.nav-links a:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a::before, .nav-frame::before, .nav-frame::after, .nav-frame > span {
+    transition-duration: 0s !important; transition-delay: 0s !important;
+  }
+}
 
 /* hero */
 .hero { padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); align-items: center; }
-.hero h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); }
+.hero h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); letter-spacing: -.055em; }
 .hero-copy { display: grid; gap: 1.2rem; }
 .hero-copy .lead { font-size: 1.1rem; color: var(--ink-2); max-inline-size: 34rem; }
 .cta { display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -95,6 +127,26 @@ svg.i { inline-size: 1.15em; block-size: 1.15em; flex: none; stroke: currentColo
 .frame-bar span { margin-inline-start: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .frame-bar a { margin-inline-start: auto; color: var(--pine); white-space: nowrap; }
 .frame iframe { display: block; inline-size: 100%; block-size: clamp(420px, 52vw, 600px); border: 0; }
+.demo-preview { position: relative; }
+.demo-preview::after {
+  content: ""; position: absolute; inset: 0; background: rgb(26 37 29 / 32%);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.demo-preview-open {
+  position: absolute; z-index: 1; inset: 50% auto auto 50%; white-space: nowrap;
+  transform: translate(-50%, calc(-50% + 5px)); opacity: 0; pointer-events: none;
+  border-color: var(--button-text); box-shadow: 0 4px 14px rgb(26 37 29 / 18%);
+  transition: opacity .2s ease, transform .2s ease, background-color .15s ease;
+}
+@media (hover: hover) {
+  .demo-preview:hover::after { opacity: 1; }
+  .demo-preview:hover .demo-preview-open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+}
+.demo-preview:has(.demo-preview-open:focus-visible)::after { opacity: 1; }
+.demo-preview-open:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: reduce) {
+  .demo-preview::after, .demo-preview-open { transition: none; }
+}
 
 section { padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); }
 section + section { border-top: 1px solid var(--rule); }
@@ -157,12 +209,49 @@ section + section { border-top: 1px solid var(--rule); }
 .price li svg { color: var(--pine); margin-block-start: .2rem; }
 .note { font-size: .85rem; color: var(--ink-3); margin-block-start: 1.2rem; }
 
-/* faq */
-.faq { display: grid; gap: .6rem; max-inline-size: 48rem; }
-details { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: .2rem 1.2rem; }
-summary { cursor: pointer; font-weight: 600; padding-block: .9rem; list-style-position: outside; }
-details p { color: var(--ink-2); padding-block-end: 1rem; }
-
+/* FAQ */
+#faq { padding-block-end: clamp(1rem, 2vw, 1.75rem); }
+#faq + #contact { padding-block-start: clamp(1.25rem, 3vw, 2.25rem); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(1.25rem, 5vw, 4.5rem); align-items: start; }
+.faq-layout .sec-head { margin: 0; }
+.faq-layout h2 { font-size: clamp(2.15rem, 4vw, 3.8rem); line-height: .96; letter-spacing: -.055em; }
+.faq { position: relative; border-top: 1px solid var(--ink); }
+.faq-measure { position: absolute; inset: 0 0 auto; display: grid; visibility: hidden; pointer-events: none; }
+.faq-measure p { grid-area: 1 / 1; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details[open] { background: var(--surface); }
+.faq summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 1.75rem; align-items: center;
+  gap: .75rem; list-style: none; cursor: pointer; min-height: 60px;
+  padding: .8rem .85rem; font-weight: 650;
+  transition: background-color .16s ease;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { background: var(--surface-2); }
+.faq summary:focus-visible { outline-offset: -2px; }
+.faq-toggle {
+  position: relative; width: 1.75rem; height: 1.75rem; border: 1px solid var(--rule);
+  border-radius: 50%; color: var(--ink-2);
+}
+.faq-toggle::before, .faq-toggle::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 10px; height: 1px; background: currentColor;
+  transform: translate(-50%, -50%); transition: transform .18s ease;
+}
+.faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq details[open] .faq-toggle { background: var(--pine-soft); border-color: transparent; }
+.faq details[open] .faq-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq p { padding: 0 3.35rem 1rem .85rem; color: var(--ink-2); max-width: 67ch; }
+.faq details[open] p { animation: faq-reveal .28s cubic-bezier(.2, .65, .3, 1) both; }
+@keyframes faq-reveal {
+  from { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@media (max-width: 760px) { .faq-layout { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .faq summary, .faq-toggle::before, .faq-toggle::after { transition: none; }
+  .faq details[open] p { animation: none; }
+}
 /* contact */
 .contact { background: var(--pine); color: var(--pine-ink); border-radius: 24px; padding: clamp(1.6rem, 1rem + 3vw, 3rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
 .contact h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem); }
@@ -189,9 +278,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .frame iframe { block-size: 520px; }
   .top .btn { padding-inline: .9rem; }
 }
+.back-to-top {
+  position: fixed; z-index: 750; inset-inline-end: max(.85rem, env(safe-area-inset-right));
+  inset-block-end: max(.85rem, env(safe-area-inset-bottom)); min-height: 44px;
+  opacity: 0; visibility: hidden; transform: translateY(5px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+.top :focus-visible { outline-color: #d3e2ca; }
 </style>
 </head>
-<body>
+<body id="top" tabindex="-1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -208,15 +306,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">
+    <a class="brand" href="#top">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M11 13h7v7h-7zM22 13h7v7h-7zM11 24h7v5h-7zM22 24h7v5h-7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M22 13h7v7h-7z" fill="currentColor" opacity=".35"/></svg>
       <b>Генплан онлайн</b>
     </a>
-    <nav aria-label="Разделы">
-      <a href="#how">Как работает</a>
-      <a href="#studios">Для студий</a>
-      <a href="#prices">Цены</a>
-      <a href="#faq">Вопросы</a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#how">Как работает<span class="nav-frame" aria-hidden="true"><span></span></span></a>
+      <a href="#studios">Для студий<span class="nav-frame" aria-hidden="true"><span></span></span></a>
+      <a href="#prices">Цены<span class="nav-frame" aria-hidden="true"><span></span></span></a>
+      <a href="#faq">Вопросы<span class="nav-frame" aria-hidden="true"><span></span></span></a>
     </nav>
     <a class="btn" href="https://t.me/makste1egram" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>Написать</a>
   </div>
@@ -240,7 +338,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
     <figure class="frame" style="margin:0">
       <div class="frame-bar"><i></i><i></i><i></i><span>Демо: посёлок «Сосновый берег»</span><a href="./" target="_blank" rel="noopener">Открыть целиком</a></div>
-      <iframe src="./" title="Демо интерактивного генплана посёлка" loading="lazy"></iframe>
+      <div class="demo-preview">
+        <iframe src="./" title="Демо интерактивного генплана посёлка" loading="lazy"></iframe>
+        <a class="btn demo-preview-open" href="./" target="_blank" rel="noopener">Открыть демо <span aria-hidden="true">↗</span></a>
+      </div>
     </figure>
   </div>
 
@@ -373,17 +474,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 
   <section id="faq">
-    <div class="wrap">
+    <div class="wrap faq-layout">
       <div class="sec-head">
-        <div class="kicker">Вопросы</div>
-        <h2>Что обычно спрашивают</h2>
+        <h2>Самые<br>частые<br>вопросы</h2>
       </div>
       <div class="faq">
-        <details><summary>У нас уже есть сайт. Придётся его переделывать?</summary><p>Нет. Карта встраивается в существующую страницу одной строкой кода, как видео с YouTube. Подходит для Тильды, WordPress и любого другого сайта. Если сайта нет, карта работает по отдельной ссылке.</p></details>
-        <details><summary>Что нужно от нас?</summary><p>Генплан в PDF или картинкой и таблица участков: номер, площадь, цена, статус. Если есть кадастровые номера, добавлю их в карточки.</p></details>
-        <details><summary>Генплан поменяется. Что тогда?</summary><p>Статусы и цены вы меняете сами в таблице. Если меняется сама нарезка или добавляется очередь, это входит в поддержку.</p></details>
-        <details><summary>Откуда берутся лес, вода и дороги на карте?</summary><p>Из открытых картографических данных OpenStreetMap и вашего генплана. Я совмещаю их в ГИС, поэтому расстояния до леса и воды на карте настоящие.</p></details>
-        <details><summary>Как оплачивать?</summary><p>50% перед началом работы, 50% после того, как вы примете готовую карту.</p></details>
+        <details name="services-faq" open><summary>У нас уже есть сайт. Придётся его переделывать?<span class="faq-toggle" aria-hidden="true"></span></summary><p>Нет. Карта встраивается в существующую страницу одной строкой кода, как видео с YouTube. Подходит для Тильды, WordPress и любого другого сайта. Если сайта нет, карта работает по отдельной ссылке.</p></details>
+        <details name="services-faq"><summary>Что нужно от нас?<span class="faq-toggle" aria-hidden="true"></span></summary><p>Генплан в PDF или картинкой и таблица участков: номер, площадь, цена, статус. Если есть кадастровые номера, добавлю их в карточки.</p></details>
+        <details name="services-faq"><summary>Генплан поменяется. Что тогда?<span class="faq-toggle" aria-hidden="true"></span></summary><p>Статусы и цены вы меняете сами в таблице. Если меняется сама нарезка или добавляется очередь, это входит в поддержку.</p></details>
+        <details name="services-faq"><summary>Откуда берутся лес, вода и дороги на карте?<span class="faq-toggle" aria-hidden="true"></span></summary><p>Из открытых картографических данных OpenStreetMap и вашего генплана. Я совмещаю их в ГИС, поэтому расстояния до леса и воды на карте настоящие.</p></details>
+        <details name="services-faq"><summary>Как оплачивать?<span class="faq-toggle" aria-hidden="true"></span></summary><p>50% перед началом работы, 50% после того, как вы примете готовую карту.</p></details>
       </div>
     </div>
   </section>
@@ -411,6 +511,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 </main>
 
+  <a class="btn back-to-top" id="back-to-top" href="#top"><span aria-hidden="true">↑</span> Вверх</a>
 <footer>
   <div class="wrap">
     <span>Максим · веб-разработка и ГИС</span>
@@ -419,6 +520,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </footer>
 
 <script>
+  const faq = document.querySelector(".faq");
+  const questions = [...faq.querySelectorAll("summary")];
+  const measure = document.createElement("div");
+  measure.className = "faq-measure";
+  measure.setAttribute("aria-hidden", "true");
+  for (const answer of faq.querySelectorAll("details > p")) measure.append(answer.cloneNode(true));
+  faq.append(measure);
+
+  function reserveFaqSpace() {
+    const rows = questions.reduce((height, question) => height + question.getBoundingClientRect().height + 1, 0);
+    faq.style.minBlockSize = Math.ceil(1 + rows + measure.getBoundingClientRect().height) + "px";
+  }
+  const faqResize = new ResizeObserver(reserveFaqSpace);
+  faqResize.observe(measure);
+  for (const question of questions) faqResize.observe(question);
+  reserveFaqSpace();
+  const backToTop = document.getElementById("back-to-top");
+  const syncBackToTop = () => backToTop.classList.toggle("is-visible", scrollY > 280);
+  addEventListener("scroll", syncBackToTop, { passive: true });
+  addEventListener("pageshow", syncBackToTop);
+  syncBackToTop();
   document.getElementById("copy-mail").addEventListener("click", e => {
     const btn = e.currentTarget, text = document.getElementById("mail").textContent;
     const done = () => { btn.textContent = "Скопировано"; setTimeout(() => (btn.textContent = "Копировать"), 1800); };
